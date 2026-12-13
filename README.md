@@ -36,6 +36,14 @@ Pollen 生成纯静态多页书站，保留 28 个内容页和 18 个历史章�
 自定义域名为 `fundamentals.jrtx.site`。GitHub Actions 从默认分支验证并发布 `dist/`。
 `docs/` 保留旧版本发布快照，可用于恢复 Pages 的旧发布源。
 
+### 公网访问异常
+
+先查看 [Actions](https://github.com/turlamai/fundamentals/actions) 中最近一次 main 分支的验证与部署记录，分别确认 `validate` 和 `deploy` 的结果。部署产物应包含根目录的 `index.html` 和 `CNAME`。
+
+如果部署成功但网站无法访问，按[第 13 章](https://fundamentals.jrtx.site/ch/13-deploy.html)中的分层排障方法检查 DNS、连接、TLS 和 HTTP 响应，并核对 [Pages 设置](https://github.com/turlamai/fundamentals/settings/pages) 中的发布源和自定义域名。优先从不同网络验证；不要在根因未确认时切换发布源、修改 DNS 或关闭 HTTPS 校验。
+
+若访问自行恢复，应记录故障与恢复时间、检查结果及未确认的假设；构建成功和访问恢复本身均不能证明故障根因。
+
 ## 设计契约
 
 参见[书籍设计契约和实际预览](design/DESIGN.md)。阅读器和排版随固定版本的 Folio 一起更新。
@@ -59,5 +67,5 @@ Pollen 生成纯静态多页书站，保留 28 个内容页和 18 个历史章�
 
 ## 状态
 
-- 原理化修订：28 个内容页已完成两轮重构与行文精修；待最新构建、阅读器验收及最终技术复核通过后发布。
+- 原理化修订：28 个内容页的重构与技术审阅已合并；2026-12-04 的生产构建、28 章浏览器检查及 Pages 部署均已通过。后续内容变更仍须重新验证。
 - 序章保留作者家庭经历；正式出版前核对事实表述。
