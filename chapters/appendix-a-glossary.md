@@ -25,7 +25,7 @@
 | 术语 | 定义 |
 |---|---|
 | Platform（平台） | 软件运行所需的硬件、系统与接口环境 |
-| Frontend / Backend（前端 / 后端） | 用户交互部分与服务端业务处理部分 |
+| Frontend / Backend（前端 / 后端） | 在常见 Web 架构中，分别指面向用户交互的部分与负责服务端业务处理等能力的部分 |
 | API（Application Programming Interface） | 组件之间约定的可调用接口 |
 | PWA（Progressive Web App） | 利用浏览器能力提供部分应用式体验的 Web 应用 |
 | Bit / Byte（比特 / 字节） | 二进制信息单位；一个字节通常为八比特 |
@@ -36,7 +36,7 @@
 | RAM（Random Access Memory） | 随机访问内存，通常用于运行时主存 |
 | SSD（Solid State Drive） | 基于固态存储的持久化设备 |
 | GPU / NPU | 图形处理器 / 神经网络处理器，适用于特定并行计算 |
-| Code Signing（代码签名） | 对产物进行签名以支持完整性及签名者验证 |
+| Code Signing（代码签名） | 对产物进行签名，以支持完整性及签名者验证；身份信任还取决于公钥或证书的验证机制 |
 
 ## 文件、语言与操作系统（第 3—5、7 章）
 
@@ -61,7 +61,7 @@
 | Dependency（依赖） | 软件运行或构建所需要的外部组件 |
 | Kernel（内核） | 操作系统核心资源管理部分 |
 | System Call（系统调用） | 用户程序请求内核服务的接口 |
-| Process / Thread（进程 / 线程） | 程序运行实例 / 执行序列 |
+| Process / Thread（进程 / 线程） | 程序运行实例及其资源环境 / 进程内的执行单元 |
 | PID（Process ID） | 进程标识符 |
 | Virtual Memory（虚拟内存） | 提供虚拟地址空间并管理地址映射的机制 |
 | IPC（Inter-process Communication） | 进程间通信机制 |
@@ -72,19 +72,19 @@
 | 术语 | 定义 |
 |---|---|
 | Algorithm（算法） | 解决问题的一组明确计算步骤 |
-| Big O（大 O 记号） | 描述渐近复杂度上界的数学记号 |
+| Big O（大 O 记号） | 描述函数渐近增长上界的数学记号，不必然表示最坏情况 |
 | Latency / Throughput | 单次操作延迟 / 单位时间处理量 |
 | P95 | 约 95% 的观测值不超过的分位数 |
 | Profiling（性能分析） | 测量程序资源消耗及高成本路径 |
 | Unicode | 字符及其码点等的标准 |
-| UTF-8 | Unicode 的一种字节编码 |
+| UTF-8 | 将 Unicode 标量值编码为一至四个字节的编码形式 |
 | Endianness（字节序） | 多字节数值的字节排列规则 |
 | Serialization（序列化） | 将数据结构转换为可保存或传输表示 |
 | CSV / JSON | 逗号分隔值格式 / JavaScript 对象表示法 |
 | Schema（模式） | 对数据结构、类型及约束的描述 |
 | DBMS（Database Management System） | 数据库管理系统 |
 | SQL（Structured Query Language） | 结构化查询语言 |
-| Primary Key / Foreign Key | 主键 / 外键，用于记录标识及引用约束 |
+| Primary Key / Foreign Key | 主键用于唯一标识表中记录，外键约束表内或表间的引用关系 |
 | Index（索引） | 支持高效查询的数据结构 |
 | Transaction（事务） | 作为逻辑工作单元执行的数据库操作 |
 | ACID | 原子性、一致性、隔离性、持久性 |
@@ -103,7 +103,7 @@
 | localhost | 通常解析到本机回环地址的名称 |
 | NAT（Network Address Translation） | 网络地址转换 |
 | TCP / UDP | 可靠有序字节流传输协议 / 数据报传输协议 |
-| TLS（Transport Layer Security） | 提供传输机密性、完整性和认证的协议 |
+| TLS（Transport Layer Security） | 在正确配置和验证的前提下提供传输机密性、完整性及相应对端认证的协议 |
 | HTTP（Hypertext Transfer Protocol） | 定义请求响应等应用语义的协议 |
 | URL（Uniform Resource Locator） | 描述资源位置与访问方式的标识形式 |
 | QUIC | 基于 UDP 的安全传输协议，供 HTTP/3 等使用 |
@@ -121,10 +121,10 @@
 |---|---|
 | LLM（Large Language Model） | 大语言模型 |
 | Transformer | 常用于序列建模的神经网络架构 |
-| Attention（注意力） | 按输入关系计算加权表示的机制 |
+| Attention（注意力） | 根据查询与键计算权重并对值表示加权组合的机制 |
 | Parameter（参数） | 模型内部参与计算的可学习数值 |
-| Token / Tokenizer | 模型处理的序列单位 / 分词器 |
-| Context Window（上下文窗口） | 单次模型处理的 Token 容量范围 |
+| Token / Tokenizer（词元 / 分词器） | 模型处理的序列单位 / 按特定规则将文本转换为词元序列等的组件 |
+| Context Window（上下文窗口） | 模型在一次序列处理过程中能够利用的词元范围 |
 | KV Cache（键值缓存） | 保存注意力计算所需的历史键和值，以减少重复计算（第 2、11 章） |
 | Training / Inference | 训练 / 推理，分别涉及参数学习与使用 |
 | Embedding（嵌入向量） | 将数据表示为数值向量 |
@@ -147,11 +147,11 @@
 | Rollback（回滚） | 恢复已知版本或状态的操作 |
 | Unit / Integration / E2E Test | 单元 / 集成 / 端到端测试 |
 | Regression Test（回归测试） | 验证修改未破坏既有行为 |
-| Stack Trace（调用堆栈） | 描述异常发生时的调用路径 |
+| Stack Trace（堆栈跟踪） | 记录捕获时的调用帧等信息，可用于分析调用关系和异常传播 |
 | Observability（可观测性） | 根据系统输出理解内部状态的能力 |
 | Logs / Metrics / Traces | 日志 / 指标 / 追踪 |
 | Git / GitHub | 分布式版本控制系统 / 仓库托管协作平台 |
-| Commit / Branch | 提交快照 / 指向提交的可移动引用 |
+| Commit / Branch | 记录文件树快照、父提交及元数据的提交对象 / 指向提交的可移动引用 |
 | PR（Pull Request） | 变更审查及整合请求 |
 | SemVer（Semantic Versioning） | 语义化版本规范 |
 | Lockfile（锁定文件） | 记录依赖解析结果的文件 |
@@ -175,21 +175,22 @@
 | Least Privilege（最小权限） | 仅授予任务必需的权限 |
 | Rotation / Revocation | 凭据轮换 / 撤销 |
 | CIA | 机密性、完整性、可用性 |
-| Authentication / Authorization | 身份认证 / 访问授权 |
-| RBAC / ABAC | 基于角色 / 属性的访问控制 |
+| Authentication / Authorization | 验证主体所声称的身份 / 判断是否允许对指定资源执行某项操作 |
+| RBAC / ABAC | Role-Based Access Control（基于角色的访问控制） / Attribute-Based Access Control（基于属性的访问控制） |
+| IDOR（Insecure Direct Object Reference） | 不安全的直接对象引用；未正确检查对象访问权限，导致通过对象标识访问无权访问的数据或操作 |
 | MFA（Multi-factor Authentication） | 多因素认证 |
 | SQL Injection / XSS / CSRF | SQL 注入 / 跨站脚本 / 跨站请求伪造 |
 | Encryption（加密） | 使用密钥将明文转换为密文的机制 |
-| Cryptographic Hash（密码学哈希） | 将输入映射为固定长度摘要，并满足相应计算安全属性的函数 |
+| Cryptographic Hash（密码学哈希） | 将输入映射为摘要并满足相应计算安全属性的函数；SHA-256 等常见哈希函数产生固定长度摘要 |
 | AEAD | 带关联数据的认证加密 |
 | MAC（Message Authentication Code） | 使用秘密密钥生成的消息认证码 |
-| Digital Signature（数字签名） | 利用私钥签名、公钥验证的机制 |
+| Digital Signature（数字签名） | 利用私钥签名、公钥验证的机制；确认签名者身份还需要可信的公钥绑定 |
 | Salt / Nonce | 盐用于区分密码派生等计算；nonce 按具体算法的唯一性或随机性要求使用 |
 | PKI（Public Key Infrastructure） | 公钥基础设施 |
 | E2EE（End-to-end Encryption） | 端到端加密 |
 | Cookie | 浏览器按规则保存并发送的 HTTP 状态数据 |
 | OAuth 2.0 / OIDC | 授权框架 / 基于该框架的身份层 |
 | Data Minimization（数据最小化） | 按处理目的限制收集及保留范围 |
-| Anonymization / Pseudonymization | 匿名化 / 假名化 |
+| Anonymization / Pseudonymization | 匿名化旨在使个人无法被合理重新识别；假名化通过替换标识降低直接识别风险，但仍可能重新关联 |
 
 本索引用于定位正文，不替代协议、语言或安全标准的正式规范。
