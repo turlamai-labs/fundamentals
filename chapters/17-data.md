@@ -71,23 +71,24 @@ GROUP BY event_id;
 ```python
 import sqlite3
 import tempfile
+from contextlib import closing
 from pathlib import Path
 
 with tempfile.TemporaryDirectory() as directory:
     source = Path(directory) / "source.db"
     backup = Path(directory) / "backup.db"
-    with sqlite3.connect(source) as db:
+    with closing(sqlite3.connect(source)) as db:
         db.execute("CREATE TABLE records (id INTEGER PRIMARY KEY)")
         db.execute("INSERT INTO records VALUES (1)")
         db.commit()
-        with sqlite3.connect(backup) as target:
+        with closing(sqlite3.connect(backup)) as target:
             db.backup(target)
             assert target.execute("SELECT COUNT(*) FROM records").fetchone()[0] == 1
             assert target.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
     print("backup verified")
 ```
 
-这只是单数据库的最小练习，不包含附件、配置及生产权限恢复。真实恢复演练应在隔离环境完成，验证业务查询、数据完整性及实际恢复耗时。
+这只是单数据库的最小练习，不包含附件、配置及生产权限恢复。示例使用 `contextlib.closing` 显式关闭连接；Python 的 `sqlite3.Connection` 上下文管理器负责事务提交或回滚，并不会自动关闭连接。真实恢复演练应在隔离环境完成，验证业务查询、数据完整性及实际恢复耗时。
 
 ## 七、与 Agent 协作
 
