@@ -2,7 +2,7 @@
 (function () {
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-  var REPO = 'turlamai/fundamentals';
+  var REPO = 'turlamai-labs/fundamentals';
   var ROOT = document.body.dataset.root || '';
   var PAGE = document.body.dataset.page || '';
   var PREV = document.body.dataset.prev || '';

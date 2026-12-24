@@ -45,7 +45,7 @@
 
 (write-chapter-index
  (hasheq 'title "AI 时代的基本功" 'id "fundamentals"
-         'repository "turlamai/fundamentals" 'branch "main"
+         'repository "turlamai-labs/fundamentals" 'branch "main"
          'legacy (hasheq 'resume "atb:last" 'size "atb:fs"
                          'aliases (for/hasheq ([alias (in-list aliases)])
                                     (values (string->symbol (string-append "ch/" (car alias)))
