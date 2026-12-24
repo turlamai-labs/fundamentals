@@ -38,9 +38,9 @@ Pollen 生成纯静态多页书站，保留 28 个内容页和 18 个历史章�
 
 ### 公网访问异常
 
-先查看 [Actions](https://github.com/turlamai/fundamentals/actions) 中最近一次 main 分支的验证与部署记录，分别确认 `validate` 和 `deploy` 的结果。部署产物应包含根目录的 `index.html` 和 `CNAME`。
+先查看 [Actions](https://github.com/turlamai-labs/fundamentals/actions) 中最近一次 main 分支的验证与部署记录，分别确认 `validate` 和 `deploy` 的结果。部署产物应包含根目录的 `index.html` 和 `CNAME`。
 
-如果部署成功但网站无法访问，按[第 13 章](https://fundamentals.jrtx.site/ch/13-deploy.html)中的分层排障方法检查 DNS、连接、TLS 和 HTTP 响应，并核对 [Pages 设置](https://github.com/turlamai/fundamentals/settings/pages) 中的发布源和自定义域名。优先从不同网络验证；不要在根因未确认时切换发布源、修改 DNS 或关闭 HTTPS 校验。
+如果部署成功但网站无法访问，按[第 13 章](https://fundamentals.jrtx.site/ch/13-deploy.html)中的分层排障方法检查 DNS、连接、TLS 和 HTTP 响应，并核对 [Pages 设置](https://github.com/turlamai-labs/fundamentals/settings/pages) 中的发布源和自定义域名。优先从不同网络验证；不要在根因未确认时切换发布源、修改 DNS 或关闭 HTTPS 校验。
 
 若访问自行恢复，应记录故障与恢复时间、检查结果及未确认的假设；构建成功和访问恢复本身均不能证明故障根因。
 

@@ -4,7 +4,7 @@ Run the following from the book root with full Racket 9.3. The same Folio commit
 is pinned in [CI](../.github/workflows/book-validation.yml).
 
 ```sh
-git clone https://github.com/turlamai/folio.git /tmp/fundamentals-folio
+git clone https://github.com/turlamai-labs/folio.git /tmp/fundamentals-folio
 git -C /tmp/fundamentals-folio checkout --detach a8f2f6ec3ac02125bc986053fb3a5be9de05278a
 export PLTUSERHOME=$(mktemp -d)
 /tmp/fundamentals-folio/scripts/install
