@@ -23,6 +23,4 @@
                     ("ch/23-50-questions.html" . "ch/24-50-questions.html")))
       (files . (("pollen-pilot/index.html.pm" "index.html.pm")
                 ("pollen-pilot/template.html" "template.html")
-                ("assets" "assets")
-                ("docs/CNAME" "CNAME")
-                ("docs/og.png" "og.png"))))
+                ("assets" "assets"))))

@@ -34,7 +34,6 @@ racket scripts/preview.rkt
 Pollen 生成纯静态多页书站，保留 28 个内容页和 18 个历史章节重定向。生产构建工作流生成 `dist/`，保留域名配置、插图、共享阅读器和 OG 图片。
 
 自定义域名为 `fundamentals.jrtx.site`。GitHub Actions 从默认分支验证并发布 `dist/`。
-`docs/` 保留旧版本发布快照，可用于恢复 Pages 的旧发布源。
 
 ### 公网访问异常
 
@@ -63,7 +62,7 @@ Pollen 生成纯静态多页书站，保留 28 个内容页和 18 个历史章�
 
 - 排版遵循 tlai-note 共享创作规范（盘古之白、段落 50-160 字、标题层级、加粗与 CJK 边界等）；
 - 交付前以 `node --experimental-strip-types ~/Sync/ZCode/skills/tlai-note/scripts/lint.ts --mode=format` 全量检查；
-- 源文件为 `chapters/*.md`，改内容只改 md，再运行 Folio 出版流程；`docs/` 暂保留为旧发布快照。
+- 源文件为 `chapters/*.md`，改内容只改 md，再运行 Folio 出版流程。
 
 ## 状态
 
