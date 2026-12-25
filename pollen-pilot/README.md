@@ -10,7 +10,7 @@ export PLTUSERHOME=$(mktemp -d)
 racket /tmp/fundamentals-folio/scripts/install.rkt
 raco folio build
 raco folio check
-python3 -m http.server 8765 --directory dist
+racket ../scripts/preview.rkt --directory dist
 ```
 
 Use a new target with `raco folio --output <path> build` to rebuild while the
