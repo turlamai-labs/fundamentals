@@ -4,7 +4,7 @@
 ;; the marker `;; run manually` and are skipped.
 (require racket/file racket/path racket/string racket/system)
 
-(define root (build-path (find-system-path 'run-file) 'up 'up))
+(define root (simplify-path (build-path (path-only (find-system-path 'run-file)) 'up)))
 (define timeout-seconds 20)
 (define marker ";; run manually")
 
