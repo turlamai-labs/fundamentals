@@ -56,10 +56,10 @@ JSON（JavaScript Object Notation）能够表示对象、数组、字符串、�
 
 ## 五、实践：检查字节与字段
 
-如果安装了 Python 3，可执行：
+如果安装了 Racket，可执行：
 
 ```sh
-python -c "print('中'.encode('utf-8').hex())"
+racket -e '(for ([b (string->bytes/utf-8 "中")]) (printf "~a" (number->string b 16)))'
 ```
 
 预期输出 e4b8ad。另建一个 UTF-8 文本文件保存上述 CSV 示例，使用文本编辑器和表格软件分别打开，检查编号前导零是否保留。只使用虚构记录，不覆盖原始业务数据。

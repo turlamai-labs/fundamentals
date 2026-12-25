@@ -58,13 +58,14 @@
 
 ## 五、实践：观察摘要变化
 
-如果安装了 Python 3，可以运行：
+如果安装了 Racket 及 crypto 包（raco pkg install --auto crypto），可以运行：
 
-```python
-import hashlib
+```racket
+#lang racket/base
+(require crypto)
 
-for value in (b"hello", b"hello!"):
-    print(hashlib.sha256(value).hexdigest())
+(for ([value (in-list (list #"hello" #"hello!"))])
+  (displayln (bytes->hex-string (sha256-bytes value))))
 ```
 
 观察两组固定长度的十六进制摘要。这个实验展示输入变化会产生不同摘要的常见情况，不证明哈希绝对不会碰撞，也不是密码存储示例。

@@ -1,3 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
-python3 scripts/verify-examples.py
+raco pkg install --auto --skip-installed crypto
+racket scripts/verify-examples.rkt

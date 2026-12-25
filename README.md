@@ -23,8 +23,8 @@
 ```sh
 raco folio build
 raco folio check
-python3 scripts/verify-examples.py
-python3 -m http.server 8765 --directory dist
+racket scripts/verify-examples.rkt
+racket scripts/preview.rkt
 ```
 
 访问 `http://localhost:8765/`。Node.js 用于阅读器自动化验证。

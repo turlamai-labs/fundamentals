@@ -98,7 +98,22 @@ curl -v https://example.com/
 
 观察解析地址、连接过程、TLS 信息和 HTTP 响应。不要将包含 Cookie、Authorization 或其他凭据的日志直接公开。
 
-如果本机安装了 Python 3，在一个仅含测试文件的临时目录运行 python -m http.server 8000 --bind 127.0.0.1（部分系统使用 python3 或 py），再访问 http://127.0.0.1:8000。在服务仍运行时访问一个不存在的文件路径（例如 `/missing-example.txt`，先确认该文件不存在），观察 HTTP 404；停止服务后重新访问同一地址，观察连接失败。由此区分应用层响应与连接层故障。实验结束按 Ctrl+C 停止服务。
+如果本机安装了 Racket，在一个仅含测试文件的临时目录保存以下内容为 server.rkt，运行 racket server.rkt，再访问 http://127.0.0.1:8000 下的测试文件（例如 index.html）：
+
+```racket
+#lang racket/base
+;; run manually
+(require web-server/servlet-env web-server/http)
+
+;; Answers the root path with a page and serves the files of the
+;; current directory; a missing file produces 404.
+(serve/servlet (lambda (request) (response/xexpr '(html (body "hello"))))
+  #:command-line? #t
+  #:listen-ip "127.0.0.1" #:port 8000
+  #:extra-files-paths (list (current-directory)))
+```
+
+在服务仍运行时访问一个不存在的文件路径（例如 `/missing-example.txt`，先确认该文件不存在），观察 HTTP 404；停止服务后重新访问同一地址，观察连接失败。由此区分应用层响应与连接层故障。实验结束按 Ctrl+C 停止服务。
 
 ## 六、与 Agent 协作：按层定位故障
 
