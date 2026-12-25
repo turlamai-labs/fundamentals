@@ -114,6 +114,9 @@
 | CDN（Content Delivery Network） | 内容分发网络 |
 | Reverse Proxy / Load Balancer | 反向代理 / 负载均衡器 |
 | Object Storage（对象存储） | 以对象及对象键组织数据的存储方式 |
+| Domain Registrar（域名注册商） | 受理域名注册与续费的服务机构 |
+| TTL（Time To Live） | 解析记录允许被缓存的时间，影响记录变更对访问者生效的快慢 |
+| Vendor Lock-in（供应商锁定） | 系统对特定提供方的接口或服务形成难以替换的依赖 |
 
 ## AI 与 Agent（第 11—12 章）
 
@@ -143,6 +146,7 @@
 | Acceptance Criteria | 验收标准，描述可观察的通过条件 |
 | Build / Release / Deployment | 构建 / 发布 / 部署 |
 | CI/CD | 持续集成及持续交付或持续部署 |
+| Pipeline（流水线） | 按固定步骤自动执行构建、检查、测试与部署等操作的流程定义 |
 | Staging / Production | 预发布环境 / 生产环境 |
 | Rollback（回滚） | 恢复已知版本或状态的操作 |
 | Unit / Integration / E2E Test | 单元 / 集成 / 端到端测试 |
