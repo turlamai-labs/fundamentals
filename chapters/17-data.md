@@ -66,29 +66,33 @@ GROUP BY event_id;
 
 ## 六、实践：执行恢复演练
 
-使用独立测试目录和虚构数据，若已安装 Python 3，可运行以下程序建立 SQLite 数据库、创建备份并检查恢复副本：
+使用独立测试目录和虚构数据，若已安装 Racket，可运行以下程序建立 SQLite 数据库、创建备份并检查恢复副本：
 
-```python
-import sqlite3
-import tempfile
-from contextlib import closing
-from pathlib import Path
+```racket
+#lang racket/base
+(require db racket/file racket/string)
 
-with tempfile.TemporaryDirectory() as directory:
-    source = Path(directory) / "source.db"
-    backup = Path(directory) / "backup.db"
-    with closing(sqlite3.connect(source)) as db:
-        db.execute("CREATE TABLE records (id INTEGER PRIMARY KEY)")
-        db.execute("INSERT INTO records VALUES (1)")
-        db.commit()
-        with closing(sqlite3.connect(backup)) as target:
-            db.backup(target)
-            assert target.execute("SELECT COUNT(*) FROM records").fetchone()[0] == 1
-            assert target.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
-    print("backup verified")
+(define directory (make-temporary-file "recovery-~a" 'directory))
+(define backup-path (build-path directory "backup.db"))
+
+(define source (sqlite3-connect #:database 'temporary))
+(query-exec source "CREATE TABLE records (id INTEGER PRIMARY KEY)")
+(query-exec source "INSERT INTO records VALUES (1)")
+
+;; SQLite writes a consistent copy of the database into a new file.
+(query-exec source (format "VACUUM INTO '~a'"
+                           (string-replace (path->string backup-path) "\\" "/")))
+
+;; The copy is opened read-only and checked like a restored backup.
+(define backup (sqlite3-connect #:database backup-path #:mode 'read-only))
+(unless (= 1 (query-value backup "SELECT COUNT(*) FROM records"))
+  (raise-user-error 'recovery "The backup does not hold the record"))
+(unless (equal? "ok" (query-value backup "PRAGMA integrity_check"))
+  (raise-user-error 'recovery "The backup did not pass the integrity check"))
+(displayln "backup verified")
 ```
 
-这只是单数据库的最小练习，不包含附件、配置及生产权限恢复。示例使用 `contextlib.closing` 显式关闭连接；Python 的 `sqlite3.Connection` 上下文管理器负责事务提交或回滚，并不会自动关闭连接。真实恢复演练应在隔离环境完成，验证业务查询、数据完整性及实际恢复耗时。
+这只是单数据库的最小练习，不包含附件、配置及生产权限恢复。示例用 SQLite 的 `VACUUM INTO` 生成一致的数据库副本，再以只读方式打开副本，核对记录数与完整性检查结果；任何一项不符都会报错。真实恢复演练应在隔离环境完成，验证业务查询、数据完整性及实际恢复耗时。
 
 ## 七、与 Agent 协作
 

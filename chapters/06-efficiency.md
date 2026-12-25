@@ -53,14 +53,25 @@
 
 在测试环境准备 100、1000、10000 条结构一致的虚构记录。对同一查询分别测量至少数次，记录数据规模、运行环境、是否预热、响应时间和结果正确性。
 
-如果安装了 Python 3，可使用 timeit 模块测量简单查找：
+如果安装了 Racket，可保存以下程序为 lookup.rkt 并运行 racket lookup.rkt，各查找 1000 次测量简单查找：
 
-```sh
-python -m timeit -s "a=list(range(10000))" "9999 in a"
-python -m timeit -s "a=set(range(10000))" "9999 in a"
+```racket
+#lang racket/base
+(require racket/set)
+
+(define items (build-list 10000 values))
+(define table (list->set items))
+
+(define (search find)
+  (define start (current-inexact-milliseconds))
+  (for ([_ (in-range 1000)]) (find))
+  (- (current-inexact-milliseconds) start))
+
+(printf "list: ~a ms\n" (search (lambda () (member 9999 items))))
+(printf "set: ~a ms\n" (search (lambda () (set-member? table 9999))))
 ```
 
-部分系统使用 python3。这里构造容器的成本被排除在计时之外，因此结果只比较查找，不代表完整业务总耗时。将规模增加后重复实验。
+这里构造容器（列表与集合）的成本被排除在计时之外，因此结果只比较查找，不代表完整业务总耗时。将规模增加后重复实验。
 
 ## 六、与 Agent 协作
 
