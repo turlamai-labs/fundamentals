@@ -3,6 +3,7 @@ name: Verify and publish the book
 on:
   pull_request:
   push:
+    paths-ignore: [".github/workflows/**"]
     branches: [main, editorial/technical-foundations]
   workflow_dispatch:
 
